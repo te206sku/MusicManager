@@ -1,0 +1,5 @@
+﻿{
+  "SourceColumns": [ "MusicGroupId", "PerformerId", "JoinDate", "LeaveDate" ],
+  "LocalizeColumns": [ "Группа", "Исполнитель", "Дата вступления", "Дата ухода" ],
+  "HideColumns": [ "GroupMembershipId" ]
+}

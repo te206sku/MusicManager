@@ -1,0 +1,5 @@
+﻿{
+  "SourceColumns": [ "TourId", "SongId" ],
+  "LocalizeColumns": [ "Гастрольная программа", "Песня" ],
+  "HideColumns": [ "TourSongId" ]
+}

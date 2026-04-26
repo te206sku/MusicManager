@@ -1,0 +1,5 @@
+{
+  "SourceColumns": [ "Title", "Composer", "TextAuthor", "CreationDate", "MusicGroupId" ],
+  "LocalizeColumns": [ "Название песни", "Композитор", "Автор текста", "Дата создания", "Группа" ],
+  "HideColumns": [ "SongId", "MusicGroupId" ]
+}

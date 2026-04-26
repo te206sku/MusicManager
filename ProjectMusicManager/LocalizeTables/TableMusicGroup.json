@@ -1,0 +1,5 @@
+{
+  "SourceColumns": [ "Name", "CreationYear", "Country", "HitParadePlace" ],
+  "LocalizeColumns": [ "Название группы", "Год образования", "Страна", "Место в хит-параде" ],
+  "HideColumns": [ "MusicGroupId" ]
+}

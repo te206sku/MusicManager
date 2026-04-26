@@ -1,0 +1,5 @@
+﻿{
+  "SourceColumns": [ "TourId", "CityId", "StartDate", "EndDate", "AverageTicketPrice", "SoldTicketsCount" ],
+  "LocalizeColumns": [ "Гастрольная программа", "Город", "Дата начала", "Дата окончания", "Средняя цена билета", "Продано билетов" ],
+  "HideColumns": [ "TourStopId" ]
+}

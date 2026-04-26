@@ -1,0 +1,5 @@
+{
+  "SourceColumns": [ "Lastname", "Firstname", "BirthDate", "RoleId" ],
+  "LocalizeColumns": [ "Фамилия", "Имя", "Дата рождения", "Амплуа" ],
+  "HideColumns": [ "PerformerId" ]
+}

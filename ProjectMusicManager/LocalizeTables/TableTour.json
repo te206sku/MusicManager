@@ -1,0 +1,5 @@
+﻿{
+  "SourceColumns": [ "ProgramName", "MusicGroupId" ],
+  "LocalizeColumns": [ "Название гастрольной программы", "Группа" ],
+  "HideColumns": [ "TourId" ]
+}
