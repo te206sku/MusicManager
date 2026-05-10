@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ProjectMusicManager.Domains;
 
 namespace ProjectMusicManager
 {
@@ -270,6 +271,38 @@ namespace ProjectMusicManager
         public void DeleteRow(DataRow selectedRow)
         {
             selectedRow.Delete();
+        }
+
+        public List<MusicGroupAfisha> GetMusicGroupsForAfisha()
+        {
+            var list = new List<MusicGroupAfisha>();
+
+            using (var conn = new SqlConnection(_connectionString))
+            {
+                conn.Open();
+                var cmd = new SqlCommand(@"
+            SELECT mg.MusicGroupId, mg.Name AS GroupName, mg.CreationYear,
+                   p.Firstname, p.Lastname, s.Title AS SongTitle
+            FROM MusicGroup mg
+            LEFT JOIN GroupMembership gm ON mg.MusicGroupId = gm.MusicGroupId
+            LEFT JOIN Performer p ON gm.PerformerId = p.PerformerId
+            LEFT JOIN Song s ON mg.MusicGroupId = s.MusicGroupId
+            ORDER BY mg.Name", conn);
+
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    list.Add(new MusicGroupAfisha
+                    {
+                        GroupName = reader.GetString(1), 
+                        CreationYear = reader.GetInt32(2),
+                        PerformerName = reader.IsDBNull(3) ? "" : reader.GetString(3) + " " + reader.GetString(4),
+                        SongTitle = reader.IsDBNull(5) ? "" : reader.GetString(5)
+                    });
+                }
+            }
+
+            return list;
         }
     }
 }
